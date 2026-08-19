@@ -1,6 +1,69 @@
 <resources>
     <string name="app_name">ECHO BOX</string>
 
+    <!-- Navigation -->
+    <string name="overview">Overview</string>
+    <string name="residents">Residents</string>
+    <string name="security">Security</string>
+    <string name="settings">Settings</string>
+    <string name="admin">Admin</string>
+
+    <!-- Dashboard/Header -->
+    <string name="units_count">12 Units Active</string>
+
+    <!-- Settings General -->
+    <string name="settings_description">Configure your ECHO BOX system preferences</string>
+    <string name="notification_preferences">Notification Preferences</string>
+    <string name="notification_description">Manage how you receive delivery alerts</string>
+    <string name="push_notifications">Push Notifications</string>
+    <string name="push_notification_description">Receive instant alerts via Firebase</string>
+    <string name="email_notifications">Email Notifications</string>
+    <string name="email_notification_description">Get delivery summaries via email</string>
+    <string name="sms_alerts">SMS Alerts</string>
+    <string name="sms_alert_description">Critical alerts via text message</string>
+
+    <!-- Settings Security -->
+    <string name="security_access_control">Security &amp; Access Control</string>
+    <string name="security_description">Manage mailbox lock and security features</string>
+    <string name="auto_lock_retrieval">Auto-Lock After Retrieval</string>
+    <string name="auto_lock_description">Automatically lock after mail is retrieved</string>
+    <string name="auto_lock_delay">Auto-Lock Delay (seconds)</string>
+    <string name="delay_10s">10s</string>
+    <string name="delay_30s">30s</string>
+    <string name="delay_120s">120s</string>
+    <string name="unauthorized_access_alerts">Unauthorized Access Alerts</string>
+    <string name="unauthorized_description">Alert when door is opened without authorization</string>
+
+    <!-- Settings Camera -->
+    <string name="echbox_cam_config">ECHOBOX-CAM Configuration</string>
+    <string name="cam_config_description">Adjust camera and image capture settings</string>
+    <string name="night_mode">Night Mode</string>
+    <string name="night_mode_description">Enable IR/low-light capture</string>
+    <string name="image_quality">Image Quality</string>
+    <string name="motion_sensitivity">Motion Detection Sensitivity</string>
+    <string name="low">Low</string>
+    <string name="seventy_percent">70%</string>
+    <string name="high">High</string>
+    <string name="storage_retention">Storage Retention (days)</string>
+
+    <!-- Device Information -->
+    <string name="device_information">Device Information</string>
+    <string name="device_details">ECHOBOX system details</string>
+    <string name="device_id_label">Device ID</string>
+    <string name="device_id_value">ECHO-A204-7F3E</string>
+    <string name="firmware_version_label">Firmware Version</string>
+    <string name="firmware_version_value">v2.4.1</string>
+    <string name="wifi_mac_label">WiFi MAC Address</string>
+    <string name="wifi_mac_value">A4:CF:12:7F:3E:82</string>
+    <string name="last_updated_label">Last Updated</string>
+    <string name="last_updated_value">2026-03-15</string>
+    <string name="check_updates">Check for Firmware Updates</string>
+
+    <!-- Actions -->
+    <string name="reset_defaults">Reset to Defaults</string>
+    <string name="save_settings">Save Settings</string>
+
+    <!-- Arrays -->
     <string-array name="date_filters">
         <item>All Dates</item>
         <item>Today</item>
@@ -14,5 +77,46 @@
         <item>Express Post</item>
         <item>Standard Mail</item>
         <item>Other</item>
+    </string-array>
+
+    <string-array name="camera_qualities">
+        <item>Low (480x320)</item>
+        <item>Medium (800x600)</item>
+        <item>High (1280x720)</item>
+    </string-array>
+
+    <string-array name="retention_options">
+        <item>7 days</item>
+        <item>15 days</item>
+        <item>30 days</item>
+        <item>90 days</item>
+    </string-array>
+
+    <string-array name="image_quality_options">
+        <item>Low (480x320)</item>
+        <item>Medium (800x600)</item>
+        <item>High (1280x720)</item>
+    </string-array>
+
+    <string-array name="storage_retention_options">
+        <item>7 days</item>
+        <item>15 days</item>
+        <item>30 days</item>
+        <item>90 days</item>
+    </string-array>
+
+    <string-array name="event_type_filters">
+        <item>All Events</item>
+        <item>Unauthorized Access</item>
+        <item>Motion Detected</item>
+        <item>System Start</item>
+        <item>Settings Changed</item>
+    </string-array>
+
+    <string-array name="severity_filters">
+        <item>All Severities</item>
+        <item>Critical</item>
+        <item>Warning</item>
+        <item>Info</item>
     </string-array>
 </resources>
