@@ -1,25 +1,29 @@
 package com.example.echobox;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import com.google.android.material.button.MaterialButton;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class ResidentDashboardActivity extends AppCompatActivity {
 
+    private boolean isLocked = true;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_dashboard);
+        setContentView(R.layout.activity_resident_dashboard);
 
-        TextView tvWelcome = findViewById(R.id.tvWelcome);
-        TextView tvRole = findViewById(R.id.tvRole);
-        Button btnLogout = findViewById(R.id.btnLogout);
-
-        tvWelcome.setText("Welcome, Resident!");
-        tvRole.setText("Logged in as: RESIDENT");
+        ImageView btnLogout = findViewById(R.id.btnLogout);
+        MaterialButton btnUnlock = findViewById(R.id.btnUnlock);
+        TextView tvDoorStatus = findViewById(R.id.tvDoorStatus);
+        ImageView ivDoorLockIcon = findViewById(R.id.ivDoorLockIcon);
 
         btnLogout.setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();
@@ -28,5 +32,36 @@ public class ResidentDashboardActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+
+        btnUnlock.setOnClickListener(v -> {
+            isLocked = !isLocked;
+            updateLockUI(btnUnlock, tvDoorStatus, ivDoorLockIcon);
+        });
+
+        // Navigation
+        findViewById(R.id.navHistory).setOnClickListener(v -> {
+            Intent intent = new Intent(this, ResidentHistoryActivity.class);
+            startActivity(intent);
+            overridePendingTransition(0, 0);
+            finish();
+        });
+    }
+
+    private void updateLockUI(MaterialButton button, TextView statusText, ImageView lockIcon) {
+        if (isLocked) {
+            statusText.setText("Locked");
+            lockIcon.setImageResource(R.drawable.ic_lock);
+            button.setText("Unlock Mailbox");
+            button.setIconResource(R.drawable.ic_lock);
+            button.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#16A34A"))); // Green
+            Toast.makeText(this, "Mailbox Locked", Toast.LENGTH_SHORT).show();
+        } else {
+            statusText.setText("Unlocked");
+            lockIcon.setImageResource(R.drawable.ic_lock_open);
+            button.setText("Lock Mailbox");
+            button.setIconResource(R.drawable.ic_lock_open);
+            button.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#DC2626"))); // Red
+            Toast.makeText(this, "Mailbox Unlocked", Toast.LENGTH_SHORT).show();
+        }
     }
 }

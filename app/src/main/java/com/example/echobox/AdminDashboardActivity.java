@@ -2,8 +2,7 @@ package com.example.echobox;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.TextView;
+import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -14,12 +13,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        TextView tvWelcome = findViewById(R.id.tvWelcome);
-        TextView tvRole = findViewById(R.id.tvRole);
-        Button btnLogout = findViewById(R.id.btnLogout);
-
-        tvWelcome.setText("Welcome, Admin!");
-        tvRole.setText("Logged in as: ADMIN");
+        ImageView btnLogout = findViewById(R.id.btnLogout);
 
         btnLogout.setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();

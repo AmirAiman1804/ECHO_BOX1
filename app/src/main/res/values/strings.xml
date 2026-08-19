@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">ECHO BOX</string>
+
+    <string-array name="date_filters">
+        <item>All Dates</item>
+        <item>Today</item>
+        <item>Yesterday</item>
+        <item>This Week</item>
+        <item>This Month</item>
+    </string-array>
+
+    <string-array name="courier_filters">
+        <item>All Couriers</item>
+        <item>Express Post</item>
+        <item>Standard Mail</item>
+        <item>Other</item>
+    </string-array>
 </resources>
