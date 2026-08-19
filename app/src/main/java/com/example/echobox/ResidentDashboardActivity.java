@@ -45,6 +45,20 @@ public class ResidentDashboardActivity extends AppCompatActivity {
             overridePendingTransition(0, 0);
             finish();
         });
+
+        findViewById(R.id.navMonitor).setOnClickListener(v -> {
+            Intent intent = new Intent(this, ResidentMonitorActivity.class);
+            startActivity(intent);
+            overridePendingTransition(0, 0);
+            finish();
+        });
+
+        findViewById(R.id.navSettings).setOnClickListener(v -> {
+            Intent intent = new Intent(this, ResidentSettingsActivity.class);
+            startActivity(intent);
+            overridePendingTransition(0, 0);
+            finish();
+        });
     }
 
     private void updateLockUI(MaterialButton button, TextView statusText, ImageView lockIcon) {
