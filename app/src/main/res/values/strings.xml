@@ -15,4 +15,17 @@
         <item>Standard Mail</item>
         <item>Other</item>
     </string-array>
+
+    <string-array name="camera_qualities">
+        <item>Low (480x320)</item>
+        <item>Medium (800x600)</item>
+        <item>High (1280x720)</item>
+    </string-array>
+
+    <string-array name="retention_options">
+        <item>7 days</item>
+        <item>15 days</item>
+        <item>30 days</item>
+        <item>90 days</item>
+    </string-array>
 </resources>

@@ -25,6 +25,8 @@
         <activity android:name=".AdminDashboardActivity" />
         <activity android:name=".ResidentDashboardActivity" />
         <activity android:name=".ResidentHistoryActivity" />
+        <activity android:name=".ResidentMonitorActivity" />
+        <activity android:name=".ResidentSettingsActivity" />
 
     </application>
 </manifest>
