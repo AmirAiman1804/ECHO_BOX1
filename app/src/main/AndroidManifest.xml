@@ -23,6 +23,9 @@
 
         <activity android:name=".SignUpActivity" />
         <activity android:name=".AdminDashboardActivity" />
+        <activity android:name=".ResidentManagementActivity" />
+        <activity android:name=".SecurityLogsActivity" />
+        <activity android:name=".AdminSettingsActivity" />
         <activity android:name=".ResidentDashboardActivity" />
         <activity android:name=".ResidentHistoryActivity" />
 
