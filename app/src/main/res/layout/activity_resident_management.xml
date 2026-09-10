@@ -140,6 +140,7 @@
                             android:textColor="#64748B"
                             android:textSize="10sp" />
                         <TextView
+                            android:id="@+id/tvTotalResidents"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
@@ -170,6 +171,7 @@
                             android:textColor="#64748B"
                             android:textSize="10sp" />
                         <TextView
+                            android:id="@+id/tvActiveAccounts"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
@@ -200,6 +202,7 @@
                             android:textColor="#64748B"
                             android:textSize="10sp" />
                         <TextView
+                            android:id="@+id/tvInactiveAccounts"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
@@ -391,8 +394,16 @@
                             android:layout_height="1dp"
                             android:background="#F1F5F9" />
 
+                        <!-- Dynamic Resident List -->
+                        <LinearLayout
+                            android:id="@+id/llResidentList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+
                         <!-- Empty State -->
                         <LinearLayout
+                            android:id="@+id/llEmptyState"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
