@@ -290,16 +290,33 @@
                         android:paddingHorizontal="8dp" />
                 </androidx.cardview.widget.CardView>
 
-                <Button
-                    android:id="@+id/btnAddResident"
+                <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:backgroundTint="#8B5CF6"
-                    android:text="+ Add Resident"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    app:cornerRadius="8dp" />
+                    android:orientation="vertical">
+
+                    <Button
+                        android:id="@+id/btnAddResident"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:backgroundTint="#8B5CF6"
+                        android:text="+ Add Resident"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        app:cornerRadius="8dp" />
+
+                    <Button
+                        android:id="@+id/btnAddStaff"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:backgroundTint="#0EA5E9"
+                        android:text="+ Register Staff"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        app:cornerRadius="8dp" />
+                </LinearLayout>
 
             </LinearLayout>
 
