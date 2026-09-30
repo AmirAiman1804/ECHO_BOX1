@@ -18,7 +18,6 @@
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:background="@drawable/bg_rounded_icon"
-            android:contentDescription="@string/app_name"
             android:padding="6dp"
             android:src="@drawable/ic_package"
             app:layout_constraintStart_toStartOf="parent"
@@ -30,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
-            android:text="@string/app_name"
+            android:text="ECHO BOX"
             android:textColor="#1E293B"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -54,9 +53,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:text="@string/units_count"
+                android:text="24 Units"
                 android:textColor="#64748B"
-                android:textSize="11sp" />
+                android:textSize="10sp" />
         </LinearLayout>
 
         <TextView
@@ -67,9 +66,9 @@
             android:background="#F3E8FF"
             android:paddingHorizontal="6dp"
             android:paddingVertical="3dp"
-            android:text="@string/admin"
+            android:text="Admin"
             android:textColor="#8B5CF6"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnLogout"
@@ -79,7 +78,6 @@
             android:id="@+id/btnLogout"
             android:layout_width="20dp"
             android:layout_height="20dp"
-            android:contentDescription="@string/admin"
             android:src="@drawable/ic_logout"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -102,7 +100,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/settings"
+                android:text="Settings"
                 android:textColor="#1E293B"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -111,7 +109,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/settings_description"
+                android:text="Configure your ECHO BOX system preferences"
                 android:textColor="#64748B"
                 android:textSize="12sp" />
 
@@ -139,7 +137,6 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:background="#F3E8FF"
-                            android:contentDescription="@string/notification_preferences"
                             android:padding="6dp"
                             android:src="@drawable/ic_bell"
                             app:tint="#8B5CF6" />
@@ -154,7 +151,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/notification_preferences"
+                                android:text="Notification Preferences"
                                 android:textColor="#1E293B"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -162,9 +159,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/notification_description"
+                                android:text="Manage how you receive delivery alerts"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -181,7 +178,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/push_notifications"
+                                android:text="Push Notifications"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -189,9 +186,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/push_notification_description"
+                                android:text="Receive instant alerts via Firebase"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
 
                         <androidx.appcompat.widget.SwitchCompat
@@ -216,7 +213,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/email_notifications"
+                                android:text="Email Notifications"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -224,9 +221,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/email_notification_description"
+                                android:text="Get delivery summaries via email"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
 
                         <androidx.appcompat.widget.SwitchCompat
@@ -249,7 +246,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/sms_alerts"
+                                android:text="SMS Alerts"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -257,9 +254,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/sms_alert_description"
+                                android:text="Critical alerts via text message"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
 
                         <androidx.appcompat.widget.SwitchCompat
@@ -297,7 +294,6 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:background="#FEF2F2"
-                            android:contentDescription="@string/security_access_control"
                             android:padding="6dp"
                             android:src="@drawable/ic_lock"
                             app:tint="#EF4444" />
@@ -312,7 +308,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/security_access_control"
+                                android:text="Security &amp; Access Control"
                                 android:textColor="#1E293B"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -320,9 +316,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/security_description"
+                                android:text="Manage mailbox lock and security features"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -339,7 +335,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/auto_lock_retrieval"
+                                android:text="Auto-Lock After Retrieval"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -347,9 +343,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/auto_lock_description"
+                                android:text="Automatically lock after mail is retrieved"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
 
                         <androidx.appcompat.widget.SwitchCompat
@@ -365,7 +361,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="@string/auto_lock_delay"
+                        android:text="Auto-Lock Delay (seconds)"
                         android:textColor="#1E293B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -389,14 +385,14 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/delay_10s"
+                            android:text="10s"
                             android:textColor="#64748B"
-                            android:textSize="11sp" />
+                            android:textSize="10sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/delay_30s"
+                            android:text="30s"
                             android:textColor="#1E293B"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -406,9 +402,9 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="end"
-                            android:text="@string/delay_120s"
+                            android:text="120s"
                             android:textColor="#64748B"
-                            android:textSize="11sp" />
+                            android:textSize="10sp" />
                     </LinearLayout>
 
                     <RelativeLayout
@@ -424,7 +420,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/unauthorized_access_alerts"
+                                android:text="Unauthorized Access Alerts"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -432,9 +428,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/unauthorized_description"
+                                android:text="Alert when door is opened without authorization"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
 
                         <androidx.appcompat.widget.SwitchCompat
@@ -472,7 +468,6 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:background="#F5F3FF"
-                            android:contentDescription="@string/echbox_cam_config"
                             android:padding="6dp"
                             android:src="@drawable/ic_monitor"
                             app:tint="#8B5CF6" />
@@ -487,7 +482,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/echbox_cam_config"
+                                android:text="ECHBOX-CAM Configuration"
                                 android:textColor="#1E293B"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -495,9 +490,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/cam_config_description"
+                                android:text="Adjust camera and image capture settings"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -514,7 +509,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/night_mode"
+                                android:text="Night Mode"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -522,9 +517,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/night_mode_description"
+                                android:text="Enable IR/low-light capture"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
 
                         <androidx.appcompat.widget.SwitchCompat
@@ -540,7 +535,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="@string/image_quality"
+                        android:text="Image Quality"
                         android:textColor="#1E293B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -556,7 +551,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="@string/motion_sensitivity"
+                        android:text="Motion Detection Sensitivity"
                         android:textColor="#1E293B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -580,14 +575,14 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/low"
+                            android:text="Low"
                             android:textColor="#64748B"
-                            android:textSize="11sp" />
+                            android:textSize="10sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/seventy_percent"
+                            android:text="70%"
                             android:textColor="#1E293B"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -597,16 +592,16 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="end"
-                            android:text="@string/high"
+                            android:text="High"
                             android:textColor="#64748B"
-                            android:textSize="11sp" />
+                            android:textSize="10sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="@string/storage_retention"
+                        android:text="Storage Retention (days)"
                         android:textColor="#1E293B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -620,7 +615,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Administrative Access (Add New Manager) -->
+            <!-- Admin Management -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -643,10 +638,10 @@
                         <ImageView
                             android:layout_width="32dp"
                             android:layout_height="32dp"
-                            android:background="#F3E8FF"
+                            android:background="#F0F9FF"
                             android:padding="6dp"
                             android:src="@drawable/ic_person"
-                            app:tint="#8B5CF6" />
+                            app:tint="#0EA5E9" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -658,7 +653,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Administrative Access"
+                                android:text="Admin Management"
                                 android:textColor="#1E293B"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -666,19 +661,19 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Register a new system administrator"
+                                android:text="Add or manage other system administrators"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
                     </LinearLayout>
 
                     <Button
-                        android:id="@+id/btnAddManager"
+                        android:id="@+id/btnAddAdmin"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:backgroundTint="#8B5CF6"
-                        android:text="+ Add New Manager"
+                        android:backgroundTint="#0EA5E9"
+                        android:text="Add New Admin"
                         android:textAllCaps="false"
                         android:textColor="#FFFFFF"
                         app:cornerRadius="8dp" />
@@ -709,7 +704,6 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:background="#F0FDF4"
-                            android:contentDescription="@string/device_information"
                             android:padding="6dp"
                             android:src="@drawable/ic_settings"
                             app:tint="#22C55E" />
@@ -724,7 +718,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/device_information"
+                                android:text="Device Information"
                                 android:textColor="#1E293B"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -732,9 +726,9 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/device_details"
+                                android:text="ECHBOX system details"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -753,14 +747,14 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/device_id_label"
+                                android:text="Device ID"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/device_id_value"
+                                android:text="ECHO-A204-7F3E"
                                 android:textColor="#1E293B"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
@@ -775,37 +769,14 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/firmware_version_label"
+                                android:text="Firmware Version"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/firmware_version_value"
-                                android:textColor="#1E293B"
-                                android:textSize="11sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_columnWeight="1"
-                            android:layout_marginTop="12dp"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/wifi_mac_label"
-                                android:textColor="#64748B"
-                                android:textSize="11sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/wifi_mac_value"
+                                android:text="v2.4.1"
                                 android:textColor="#1E293B"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
@@ -821,14 +792,37 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/last_updated_label"
+                                android:text="WiFi MAC Address"
                                 android:textColor="#64748B"
-                                android:textSize="11sp" />
+                                android:textSize="10sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/last_updated_value"
+                                android:text="A4:CF:12:7F:3E:82"
+                                android:textColor="#1E293B"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_columnWeight="1"
+                            android:layout_marginTop="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Last Updated"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="2026-03-15"
                                 android:textColor="#1E293B"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
@@ -839,7 +833,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
-                        android:text="@string/check_updates"
+                        android:text="Check for Firmware Updates"
                         android:textColor="#8B5CF6"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -850,7 +844,6 @@
 
     <LinearLayout
         android:id="@+id/btnContainer"
-        style="?android:attr/buttonBarStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -858,13 +851,12 @@
         app:layout_constraintBottom_toTopOf="@id/bottomNav">
 
         <Button
-            style="?android:attr/buttonBarButtonStyle"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:backgroundTint="#FFFFFF"
-            android:text="@string/reset_defaults"
+            android:text="Reset to Defaults"
             android:textAllCaps="false"
             android:textColor="#64748B"
             app:cornerRadius="8dp"
@@ -872,13 +864,12 @@
             app:strokeWidth="1dp" />
 
         <Button
-            style="?android:attr/buttonBarButtonStyle"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1.2"
             android:backgroundTint="#8B5CF6"
-            android:text="@string/save_settings"
+            android:text="Save Settings"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             app:cornerRadius="8dp" />
@@ -890,7 +881,6 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:background="#FFFFFF"
-        android:baselineAligned="false"
         android:elevation="6dp"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -900,24 +890,21 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
-
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true">
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:contentDescription="@string/overview"
                 android:src="@drawable/ic_monitor"
                 app:tint="#64748B" />
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/overview"
+                android:text="Overview"
                 android:textColor="#64748B"
-                android:textSize="11sp" />
+                android:textSize="9sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -925,24 +912,21 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
-
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true">
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:contentDescription="@string/residents"
                 android:src="@drawable/ic_person"
                 app:tint="#64748B" />
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/residents"
+                android:text="Residents"
                 android:textColor="#64748B"
-                android:textSize="11sp" />
+                android:textSize="9sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -950,24 +934,21 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
-
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true">
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:contentDescription="@string/security"
                 android:src="@drawable/ic_lock"
                 app:tint="#64748B" />
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/security"
+                android:text="Security"
                 android:textColor="#64748B"
-                android:textSize="11sp" />
+                android:textSize="9sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -977,20 +958,17 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:contentDescription="@string/settings"
                 android:src="@drawable/ic_settings"
                 app:tint="#8B5CF6" />
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/settings"
+                android:text="Settings"
                 android:textColor="#8B5CF6"
-                android:textSize="11sp" />
+                android:textSize="9sp" />
         </LinearLayout>
     </LinearLayout>
 

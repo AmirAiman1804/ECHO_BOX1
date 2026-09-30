@@ -2,164 +2,78 @@ package com.example.echobox;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 
 public class ResidentManagementActivity extends AppCompatActivity {
 
+    private FirebaseAuth mAuth;
     private FirebaseFirestore db;
-    private LinearLayout llResidentList, llEmptyState;
-    private TextView tvTotalResidents, tvActiveAccounts, tvInactiveAccounts;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_resident_management);
 
+        mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
-        
-        llResidentList = findViewById(R.id.llResidentList);
-        llEmptyState = findViewById(R.id.llEmptyState);
-        tvTotalResidents = findViewById(R.id.tvTotalResidents);
-        tvActiveAccounts = findViewById(R.id.tvActiveAccounts);
-        tvInactiveAccounts = findViewById(R.id.tvInactiveAccounts);
 
         ImageView btnLogout = findViewById(R.id.btnLogout);
         LinearLayout navOverview = findViewById(R.id.navOverview);
         LinearLayout navSecurity = findViewById(R.id.navSecurity);
         Button btnAddResident = findViewById(R.id.btnAddResident);
+        Button btnAddStaff = findViewById(R.id.btnAddStaff);
 
         btnLogout.setOnClickListener(v -> {
-            FirebaseAuth.getInstance().signOut();
-            Intent intent = new Intent(this, LoginActivity.class);
+            mAuth.signOut();
+            Intent intent = new Intent(ResidentManagementActivity.this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
         });
 
         navOverview.setOnClickListener(v -> {
-            startActivity(new Intent(this, AdminDashboardActivity.class));
+            Intent intent = new Intent(ResidentManagementActivity.this, AdminDashboardActivity.class);
+            startActivity(intent);
             finish();
         });
 
         navSecurity.setOnClickListener(v -> {
-            startActivity(new Intent(this, SecurityLogsActivity.class));
+            Intent intent = new Intent(ResidentManagementActivity.this, SecurityLogsActivity.class);
+            startActivity(intent);
             finish();
         });
 
-        findViewById(R.id.navSettings).setOnClickListener(v -> {
-            startActivity(new Intent(this, AdminSettingsActivity.class));
+        LinearLayout navSettings = findViewById(R.id.navSettings);
+        navSettings.setOnClickListener(v -> {
+            Intent intent = new Intent(ResidentManagementActivity.this, AdminSettingsActivity.class);
+            startActivity(intent);
             finish();
         });
 
-        btnAddResident.setOnClickListener(v -> showAddResidentDialog());
-
-        fetchResidents();
-    }
-
-    private void fetchResidents() {
-        db.collection("users")
-            .whereEqualTo("role", "resident")
-            .get()
-            .addOnSuccessListener(queryDocumentSnapshots -> {
-                llResidentList.removeAllViews();
-                int total = 0, active = 0, inactive = 0;
-
-                for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
-                    total++;
-                    String status = doc.getString("status");
-                    if ("Active".equalsIgnoreCase(status)) active++;
-                    else inactive++;
-
-                    addResidentToTable(doc);
-                }
-
-                tvTotalResidents.setText(String.valueOf(total));
-                tvActiveAccounts.setText(String.valueOf(active));
-                tvInactiveAccounts.setText(String.valueOf(inactive));
-
-                if (total > 0) {
-                    llEmptyState.setVisibility(View.GONE);
-                } else {
-                    llEmptyState.setVisibility(View.VISIBLE);
-                }
-            })
-            .addOnFailureListener(e -> Toast.makeText(this, "Failed to load residents", Toast.LENGTH_SHORT).show());
-    }
-
-    private void addResidentToTable(QueryDocumentSnapshot doc) {
-        View row = getLayoutInflater().inflate(R.layout.item_resident_row, null);
-        
-        TextView tvName = row.findViewById(R.id.tvName);
-        TextView tvUsername = row.findViewById(R.id.tvUsername);
-        TextView tvUnit = row.findViewById(R.id.tvUnit);
-        TextView tvEmail = row.findViewById(R.id.tvEmail);
-        TextView tvPhone = row.findViewById(R.id.tvPhone);
-        TextView tvDeviceId = row.findViewById(R.id.tvDeviceId);
-        TextView tvStatus = row.findViewById(R.id.tvStatus);
-        TextView tvJoinDate = row.findViewById(R.id.tvJoinDate);
-        ImageView btnDelete = row.findViewById(R.id.btnDelete);
-
-        tvName.setText(doc.getString("fullName"));
-        tvUsername.setText("@" + doc.getString("username"));
-        tvUnit.setText(doc.getString("unit"));
-        tvEmail.setText(doc.getString("email"));
-        tvPhone.setText(doc.getString("phone"));
-        tvDeviceId.setText(doc.getString("deviceId"));
-        
-        String status = doc.getString("status");
-        tvStatus.setText(status);
-        if ("Inactive".equalsIgnoreCase(status)) {
-            tvStatus.setBackgroundResource(android.R.color.darker_gray);
-            tvStatus.setTextColor(androidx.core.content.ContextCompat.getColor(this, android.R.color.white));
+        btnAddResident.setOnClickListener(v -> showAddUserDialog());
+        if (btnAddStaff != null) {
+            btnAddStaff.setOnClickListener(v -> showAddStaffDialog());
         }
-
-        Long createdAt = doc.getLong("createdAt");
-        if (createdAt != null) {
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-            tvJoinDate.setText(sdf.format(new Date(createdAt)));
-        }
-
-        btnDelete.setOnClickListener(v -> deleteResident(doc.getId()));
-
-        llResidentList.addView(row);
     }
 
-    private void deleteResident(String docId) {
-        new AlertDialog.Builder(this)
-            .setTitle("Delete Resident")
-            .setMessage("Are you sure you want to delete this resident?")
-            .setPositiveButton("Yes", (dialog, which) -> {
-                db.collection("users").document(docId).delete()
-                    .addOnSuccessListener(aVoid -> {
-                        Toast.makeText(this, "Resident deleted", Toast.LENGTH_SHORT).show();
-                        fetchResidents();
-                    });
-            })
-            .setNegativeButton("No", null)
-            .show();
-    }
-
-    private void showAddResidentDialog() {
+    private void showAddUserDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        View dialogView = getLayoutInflater().inflate(R.layout.dialog_add_resident, null);
+        LayoutInflater inflater = getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.dialog_add_resident, null);
         builder.setView(dialogView);
 
         AlertDialog dialog = builder.create();
@@ -167,69 +81,133 @@ public class ResidentManagementActivity extends AppCompatActivity {
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         }
 
+        TextView tvTitle = dialogView.findViewById(R.id.tvDialogTitle);
+        tvTitle.setText("Add New Resident");
+
+        // Hide staff ID field for resident creation
+        View staffIdLabel = dialogView.findViewById(R.id.tvStaffIdLabel);
+        View etStaffId = dialogView.findViewById(R.id.etStaffId);
+        if (staffIdLabel != null) staffIdLabel.setVisibility(View.GONE);
+        if (etStaffId != null) etStaffId.setVisibility(View.GONE);
+
         EditText etUsername = dialogView.findViewById(R.id.etUsername);
-        EditText etPassword = dialogView.findViewById(R.id.etPassword);
-        EditText etFullName = dialogView.findViewById(R.id.etFullName);
-        EditText etUnitNumber = dialogView.findViewById(R.id.etUnitNumber);
         EditText etEmail = dialogView.findViewById(R.id.etEmail);
-        EditText etPhone = dialogView.findViewById(R.id.etPhone);
-        EditText etDeviceId = dialogView.findViewById(R.id.etDeviceId);
-        Spinner spinnerStatus = dialogView.findViewById(R.id.spinnerStatus);
+        EditText etPassword = dialogView.findViewById(R.id.etPassword);
+        EditText etHouseName = dialogView.findViewById(R.id.etHouseName);
+        EditText etHouseNumber = dialogView.findViewById(R.id.etHouseNumber);
+        EditText etContactNumber = dialogView.findViewById(R.id.etContactNumber);
+        Button btnCancel = dialogView.findViewById(R.id.btnCancel);
+        Button btnSubmit = dialogView.findViewById(R.id.btnSubmit);
 
-        String[] statusOptions = {"Active", "Inactive"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, statusOptions);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerStatus.setAdapter(adapter);
-
-        dialogView.findViewById(R.id.btnCancel).setOnClickListener(v -> dialog.dismiss());
-        dialogView.findViewById(R.id.btnSubmit).setOnClickListener(v -> {
-            String username = etUsername.getText().toString().trim().toLowerCase();
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        btnSubmit.setOnClickListener(v -> {
+            String username = etUsername.getText().toString().trim();
+            String emailInput = etEmail.getText().toString().trim();
             String password = etPassword.getText().toString().trim();
-            String fullName = etFullName.getText().toString().trim();
-            String unit = etUnitNumber.getText().toString().trim();
-            String email = etEmail.getText().toString().trim();
-            String phone = etPhone.getText().toString().trim();
-            String deviceId = etDeviceId.getText().toString().trim();
-            String status = spinnerStatus.getSelectedItem().toString();
+            String houseName = etHouseName != null ? etHouseName.getText().toString().trim() : "";
+            String houseNumber = etHouseNumber != null ? etHouseNumber.getText().toString().trim() : "";
+            String contactNumber = etContactNumber != null ? etContactNumber.getText().toString().trim() : "";
 
-            if (username.isEmpty() || password.isEmpty() || fullName.isEmpty() || unit.isEmpty()) {
-                Toast.makeText(this, "Please fill in all required fields", Toast.LENGTH_SHORT).show();
+            if (username.isEmpty() || emailInput.isEmpty() || password.length() < 6) {
+                Toast.makeText(this, "Username, Email and 6-char password required", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            registerResident(username, password, fullName, unit, email, phone, deviceId, status, dialog);
+            final String email = emailInput.contains("@") ? emailInput : emailInput + "@echobox.com";
+
+            mAuth.createUserWithEmailAndPassword(email, password)
+                    .addOnSuccessListener(authResult -> {
+                        Map<String, Object> user = new HashMap<>();
+                        user.put("username", username);
+                        user.put("email", email);
+                        user.put("role", "resident");
+                        user.put("houseName", houseName);
+                        user.put("houseNumber", houseNumber);
+                        user.put("contactNumber", contactNumber);
+                        user.put("createdAt", System.currentTimeMillis());
+
+                        db.collection("users").document(email).set(user)
+                                .addOnSuccessListener(aVoid -> {
+                                    Toast.makeText(this, "Resident created successfully", Toast.LENGTH_SHORT).show();
+                                    dialog.dismiss();
+                                })
+                                .addOnFailureListener(e -> Toast.makeText(this, "Firestore Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                    })
+                    .addOnFailureListener(e -> Toast.makeText(this, "Auth Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
         });
 
         dialog.show();
     }
 
-    private void registerResident(String username, String password, String fullName, String unit, 
-                                 String email, String phone, String deviceId, String status, AlertDialog dialog) {
-        
-        db.collection("users").document(username).get().addOnSuccessListener(doc -> {
-            if (doc != null && doc.exists()) {
-                Toast.makeText(this, "Username already exists", Toast.LENGTH_SHORT).show();
-            } else {
-                Map<String, Object> user = new HashMap<>();
-                user.put("username", username);
-                user.put("password", password);
-                user.put("role", "resident");
-                user.put("fullName", fullName);
-                user.put("unit", unit);
-                user.put("email", email);
-                user.put("phone", phone);
-                user.put("deviceId", deviceId);
-                user.put("status", status);
-                user.put("createdAt", System.currentTimeMillis());
+    private void showAddStaffDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        LayoutInflater inflater = getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.dialog_add_resident, null);
+        builder.setView(dialogView);
 
-                db.collection("users").document(username).set(user)
-                    .addOnSuccessListener(aVoid -> {
-                        Toast.makeText(this, "Resident registered successfully!", Toast.LENGTH_SHORT).show();
-                        dialog.dismiss();
-                        fetchResidents(); // Refresh the list
-                    })
-                    .addOnFailureListener(e -> Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+        AlertDialog dialog = builder.create();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        TextView tvTitle = dialogView.findViewById(R.id.tvDialogTitle);
+        tvTitle.setText("Register Staff / Admin");
+
+        // Hide resident-specific house fields for staff/admin registration
+        View houseNameLabel = dialogView.findViewById(R.id.tvHouseNameLabel);
+        View etHouseName = dialogView.findViewById(R.id.etHouseName);
+        View houseNumberLabel = dialogView.findViewById(R.id.tvHouseNumberLabel);
+        View etHouseNumber = dialogView.findViewById(R.id.etHouseNumber);
+        View contactNumberLabel = dialogView.findViewById(R.id.tvContactNumberLabel);
+        View etContactNumber = dialogView.findViewById(R.id.etContactNumber);
+
+        if (houseNameLabel != null) houseNameLabel.setVisibility(View.GONE);
+        if (etHouseName != null) etHouseName.setVisibility(View.GONE);
+        if (houseNumberLabel != null) houseNumberLabel.setVisibility(View.GONE);
+        if (etHouseNumber != null) etHouseNumber.setVisibility(View.GONE);
+        if (contactNumberLabel != null) contactNumberLabel.setVisibility(View.GONE);
+        if (etContactNumber != null) etContactNumber.setVisibility(View.GONE);
+
+        EditText etUsername = dialogView.findViewById(R.id.etUsername);
+        EditText etEmail = dialogView.findViewById(R.id.etEmail);
+        EditText etStaffId = dialogView.findViewById(R.id.etStaffId);
+        EditText etPassword = dialogView.findViewById(R.id.etPassword);
+        Button btnCancel = dialogView.findViewById(R.id.btnCancel);
+        Button btnSubmit = dialogView.findViewById(R.id.btnSubmit);
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        btnSubmit.setOnClickListener(v -> {
+            String username = etUsername.getText().toString().trim();
+            String emailInput = etEmail.getText().toString().trim();
+            String staffId = etStaffId != null ? etStaffId.getText().toString().trim() : "";
+            String password = etPassword.getText().toString().trim();
+
+            if (username.isEmpty() || emailInput.isEmpty() || password.length() < 6) {
+                Toast.makeText(this, "Username, Email and 6-char password required", Toast.LENGTH_SHORT).show();
+                return;
             }
+
+            final String email = emailInput.contains("@") ? emailInput : emailInput + "@echobox.com";
+
+            mAuth.createUserWithEmailAndPassword(email, password)
+                    .addOnSuccessListener(authResult -> {
+                        Map<String, Object> user = new HashMap<>();
+                        user.put("username", username);
+                        user.put("email", email);
+                        user.put("staffId", staffId);
+                        user.put("role", "admin");
+                        user.put("createdAt", System.currentTimeMillis());
+
+                        db.collection("users").document(email).set(user)
+                                .addOnSuccessListener(aVoid -> {
+                                    Toast.makeText(this, "Staff registered successfully", Toast.LENGTH_SHORT).show();
+                                    dialog.dismiss();
+                                })
+                                .addOnFailureListener(e -> Toast.makeText(this, "Firestore Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                    })
+                    .addOnFailureListener(e -> Toast.makeText(this, "Auth Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
         });
+
+        dialog.show();
     }
 }
