@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="#F8FAFC">
 
     <!-- Header -->
@@ -140,8 +141,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="---"
-                            android:textColor="#1E293B"
+                            android:text="Offline"
+                            android:textColor="#DC2626"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -150,7 +151,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="○ Offline"
+                            android:text="○ Disconnected"
                             android:textColor="#64748B"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -349,6 +350,22 @@
                         app:cornerRadius="8dp"
                         app:iconTint="#FFFFFF" />
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAlertMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="12dp"
+                        android:backgroundTint="#F1F5F9"
+                        app:icon="@drawable/ic_warning"
+                        app:iconGravity="textStart"
+                        android:text="Alert Mode: OFF"
+                        android:textAllCaps="false"
+                        android:textColor="#64748B"
+                        app:cornerRadius="8dp"
+                        app:iconTint="#64748B"
+                        app:strokeColor="#CBD5E1"
+                        app:strokeWidth="1dp" />
+
                     <!-- Ultrasonic Sensor Details -->
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -372,7 +389,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Distance"
+                                android:text="Parcel Detection"
                                 android:textColor="#1E293B"
                                 android:textSize="14sp" />
                             <TextView

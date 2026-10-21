@@ -44,6 +44,18 @@ public class LoginActivity extends AppCompatActivity {
 
         btnSignIn.setOnClickListener(v -> loginUser());
 
+        // Splash screen fade animation
+        View splashContainer = findViewById(R.id.splashContainer);
+        if (splashContainer != null) {
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                splashContainer.animate()
+                        .alpha(0f)
+                        .setDuration(400)
+                        .withEndAction(() -> splashContainer.setVisibility(View.GONE))
+                        .start();
+            }, 1800);
+        }
+
         // Hide old UI elements
         View tabResident = findViewById(R.id.tabResident);
         View tabAdmin = findViewById(R.id.tabAdmin);
