@@ -1,0 +1,135 @@
+<resources>
+    <string name="app_name">ECHO BOX</string>
+    <string name="app_subtitle">Sistem Pemantauan Peti Bungkusan Pintar Berasaskan IoT</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Utama</string>
+    <string name="nav_history">Sejarah</string>
+    <string name="nav_monitor">Pemantauan</string>
+    <string name="nav_overview">Gambaran Keseluruhan</string>
+    <string name="nav_residents">Penghuni</string>
+    <string name="nav_security">Keselamatan</string>
+    <string name="nav_settings">Tetapan</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Tetapan</string>
+    <string name="settings_sub">Sesuaikan tetapan aplikasi anda</string>
+
+    <string name="dark_mode_title">Mod Gelap</string>
+    <string name="dark_mode_sub">Tukar kepada paparan tema gelap</string>
+
+    <string name="language_title">Bahasa / Language</string>
+    <string name="language_sub">Pilih bahasa pilihan anda</string>
+    <string name="lang_english">English</string>
+    <string name="lang_bm">Bahasa Melayu (BM)</string>
+
+    <string name="about_us_title">Mengenai Kami</string>
+    <string name="about_us_sub">Maklumat Sistem ECHO BOX</string>
+    <string name="about_us_desc">ECHO BOX ialah penyelesaian keselamatan peti surat pintar. Ia mengintegrasikan sensor IoT, pemantauan status kunci masa nyata, penstriman video langsung ESP32-CAM, dan amaran bungkusan automatik untuk memastikan penghantaran bungkusan yang selamat dan mudah untuk kediaman anda.</string>
+    <string name="app_version_label">Versi Aplikasi</string>
+
+    <!-- Statuses & Dynamic Strings -->
+    <string name="status_online">Dalam Talian</string>
+    <string name="status_offline">Luar Talian</string>
+    <string name="status_connected">Tersambung</string>
+    <string name="status_disconnected">Terputus</string>
+    <string name="status_locked">Terkunci</string>
+    <string name="status_unlocked">Buka Kunci</string>
+    <string name="btn_unlock_mailbox">Buka Kunci Peti Surat</string>
+    <string name="btn_lock_mailbox">Kunci Peti Surat</string>
+    <string name="alert_mode_on">Mod Amaran: HIDUP</string>
+    <string name="alert_mode_off">Mod Amaran: MATI</string>
+    <string name="parcel_detected">Dikesan</string>
+    <string name="no_parcel_detected">Tiada Bungkusan Dikesan</string>
+    <string name="cam_online">● Kamera Dalam Talian</string>
+    <string name="cam_not_detected">● Kamera Tiada Dikesan</string>
+    <string name="start_recording">Mula Merakam</string>
+    <string name="stop_recording">Henti Merakam</string>
+    <string name="turn_flash_off">Matikan Flash</string>
+    <string name="toggle_flash">Tukar Flash</string>
+
+    <!-- Dashboard Strings -->
+    <string name="mailbox_status">Status Peti Surat</string>
+    <string name="door_status">Status Pintu</string>
+    <string name="todays_deliveries">Penghantaran Hari Ini</string>
+    <string name="security_alerts">Amaran Keselamatan</string>
+    <string name="remote_control">Kawalan Jauh</string>
+    <string name="ultrasonic_sensor">Sensor Ultrasonik</string>
+    <string name="parcel_detection">Pengesanan Bungkusan</string>
+    <string name="echobox_status">Status ECHOBOX</string>
+    <string name="wifi_signal">Isyarat WiFi</string>
+    <string name="uptime">Masa Beroperasi</string>
+
+    <!-- Monitor Strings -->
+    <string name="live_monitor">Pemantauan Langsung</string>
+    <string name="live_monitor_sub">Maklumat kamera langsung dari modul ECHOBOX-CAM</string>
+    <string name="recent_snapshots">Gambar Terkini</string>
+    <string name="quick_actions">Tindakan Pantas</string>
+    <string name="capture_snapshot">Tangkap Gambar</string>
+
+    <!-- History Strings -->
+    <string name="delivery_history">Sejarah Penghantaran</string>
+    <string name="delivery_history_sub">Rekod lengkap dengan pengesahan ECHOBOX-CAM</string>
+    <string name="total_deliveries">Jumlah Penghantaran</string>
+    <string name="images_captured">Gambar Dirakam</string>
+    <string name="export_csv">Eksport CSV</string>
+    <string name="no_history">Tiada sejarah penghantaran lagi</string>
+    <string name="records_appear_here">Rekod anda akan dipaparkan di sini selepas penghantaran.</string>
+
+    <!-- Arrays -->
+    <string-array name="date_filters">
+        <item>Semua Tarikh</item>
+        <item>Hari Ini</item>
+        <item>Semalam</item>
+        <item>Minggu Ini</item>
+        <item>Bulan Ini</item>
+    </string-array>
+
+    <string-array name="courier_filters">
+        <item>Semua Kurier</item>
+        <item>Pos Ekspres</item>
+        <item>Mel Standard</item>
+        <item>Lain-lain</item>
+    </string-array>
+
+    <string-array name="camera_qualities">
+        <item>Rendah (480x320)</item>
+        <item>Sederhana (800x600)</item>
+        <item>Tinggi (1280x720)</item>
+    </string-array>
+
+    <string-array name="retention_options">
+        <item>7 hari</item>
+        <item>15 hari</item>
+        <item>30 hari</item>
+        <item>90 hari</item>
+    </string-array>
+
+    <string-array name="image_quality_options">
+        <item>Rendah (480x320)</item>
+        <item>Sederhana (800x600)</item>
+        <item>Tinggi (1280x720)</item>
+    </string-array>
+
+    <string-array name="storage_retention_options">
+        <item>7 hari</item>
+        <item>15 hari</item>
+        <item>30 hari</item>
+        <item>90 hari</item>
+    </string-array>
+
+    <string-array name="event_type_filters">
+        <item>Semua Acara</item>
+        <item>Akses Tanpa Kebenaran</item>
+        <item>Gerakan Dikesan</item>
+        <item>Sistem Bermula</item>
+        <item>Tetapan Diubah</item>
+    </string-array>
+
+    <string-array name="severity_filters">
+        <item>Semua Tahap</item>
+        <item>Kritikal</item>
+        <item>Amaran</item>
+        <item>Info</item>
+    </string-array>
+</resources>
