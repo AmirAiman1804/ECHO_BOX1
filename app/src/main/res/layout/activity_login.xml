@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F0FA">
+    android:background="@color/bg_main">
 
     <ScrollView
         android:id="@+id/loginContent"
@@ -32,7 +32,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="ECHO BOX"
-                android:textColor="#111827"
+                android:textColor="@color/text_primary"
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
@@ -40,15 +40,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Electronic Courier Hub Operator System"
-                android:textColor="#6B7280"
+                android:text="@string/app_subtitle"
+                android:textColor="@color/text_secondary"
                 android:textSize="14sp" />
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/card_bg"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp">
 
@@ -61,7 +61,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
-                        android:background="#F3F4F6"
+                        android:background="@color/bg_main"
                         android:orientation="horizontal"
                         android:padding="4dp">
 
@@ -70,7 +70,7 @@
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
-                            android:background="#FFFFFF"
+                            android:background="@color/card_bg"
                             android:gravity="center"
                             android:text="Resident Login"
                             android:textColor="#8B5CF6"
@@ -83,7 +83,7 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:text="Admin Login"
-                            android:textColor="#4B5563"
+                            android:textColor="@color/text_secondary"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -92,7 +92,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="Username or Email"
-                        android:textColor="#374151"
+                        android:textColor="@color/text_primary"
                         android:textStyle="bold" />
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -107,7 +107,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:hint="Enter username or email"
-                            android:inputType="textEmailAddress" />
+                            android:inputType="textEmailAddress"
+                            android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <TextView
@@ -115,7 +116,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Password"
-                        android:textColor="#374151"
+                        android:textColor="@color/text_primary"
                         android:textStyle="bold" />
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -131,7 +132,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:hint="Enter your password"
-                            android:inputType="textPassword" />
+                            android:inputType="textPassword"
+                            android:textColor="@color/text_primary" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <RelativeLayout
@@ -144,7 +146,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Remember me"
-                            android:textColor="#374151" />
+                            android:textColor="@color/text_primary" />
 
                         <TextView
                             android:id="@+id/tvForgotPassword"
@@ -177,7 +179,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="16dp"
                 android:text="Powered by ESP32, Firebase &amp; IoT Technology"
-                android:textColor="#6B7280"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
         </LinearLayout>
@@ -218,7 +220,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Electronic Courier Hub Operator System"
+            android:text="@string/app_subtitle"
             android:textColor="#F3E8FF"
             android:textSize="14sp" />
 

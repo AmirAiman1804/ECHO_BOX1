@@ -1,9 +1,12 @@
 package com.example.echobox;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -24,33 +27,38 @@ import com.google.firebase.database.ValueEventListener;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class ResidentMonitorActivity extends AppCompatActivity {
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase));
+    }
 
     private static final String DATABASE_URL = "https://echo-box-5e5f7-default-rtdb.asia-southeast1.firebasedatabase.app/";
     private DatabaseReference echoboxRef;
     private ValueEventListener statusListener;
     private ValueEventListener liveFrameListener;
     private ValueEventListener historyListener;
+    private ValueEventListener photosListener;
 
-    private boolean isRecording = false;
-    private boolean isFlashOn = false;
     private boolean isStreamingLive = false;
 
     private MaterialButton btnCapture;
-    private MaterialButton btnRecord;
-    private MaterialButton btnFlash;
     private TextView tvCamStatus;
     private TextView tvObjectDetectionStatus;
     private TextView tvFps;
-    private TextView tvLatency;
     private TextView tvRecOverlay;
     private ImageView ivLiveFeed;
     private ImageView ivSnapshot1;
     private ImageView ivSnapshot2;
     private ImageView ivSnapshot3;
+
+    private final Map<String, PhotoSlot> slotsMap = new HashMap<>();
 
     // Heartbeat ping handler to keep ESP32-CAM streaming
     private final Handler pingHandler = new Handler(Looper.getMainLooper());
@@ -68,12 +76,14 @@ public class ResidentMonitorActivity extends AppCompatActivity {
     private long fpsTimer = 0;
 
     private static class PhotoSlot {
+        String key;
         String image;
         long seq;
         long takenAt;
         long timestamp;
 
-        PhotoSlot(String image, long seq, long takenAt, long timestamp) {
+        PhotoSlot(String key, String image, long seq, long takenAt, long timestamp) {
+            this.key = key;
             this.image = image;
             this.seq = seq;
             this.takenAt = takenAt;
@@ -81,20 +91,33 @@ public class ResidentMonitorActivity extends AppCompatActivity {
         }
     }
 
+    private static long toMillis(long timestamp) {
+        if (timestamp <= 0) return System.currentTimeMillis();
+        if (timestamp < 10000000000L) {
+            return timestamp * 1000L;
+        }
+        return timestamp;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_resident_monitor);
 
+        // Request Notification Permission on Android 13+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 101);
+            }
+        }
+        NotificationHelper.createNotificationChannel(this);
+
         echoboxRef = FirebaseDatabase.getInstance(DATABASE_URL).getReference("echobox");
 
         btnCapture = findViewById(R.id.btnCapture);
-        btnRecord = findViewById(R.id.btnRecord);
-        btnFlash = findViewById(R.id.btnFlash);
         tvCamStatus = findViewById(R.id.tvCamStatus);
         tvObjectDetectionStatus = findViewById(R.id.tvObjectDetectionStatus);
         tvFps = findViewById(R.id.tvFps);
-        tvLatency = findViewById(R.id.tvLatency);
         tvRecOverlay = findViewById(R.id.tvRecOverlay);
         ivLiveFeed = findViewById(R.id.ivLiveFeed);
         ivSnapshot1 = findViewById(R.id.ivSnapshot1);
@@ -127,8 +150,7 @@ public class ResidentMonitorActivity extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (!snapshot.exists()) return;
 
-                String imageBase64 = snapshot.child("image").getValue(String.class);
-                Long timestamp = snapshot.child("timestamp").getValue(Long.class);
+                String imageBase64 = extractBase64Image(snapshot);
 
                 if (imageBase64 != null && !imageBase64.isEmpty()) {
                     isStreamingLive = true;
@@ -149,12 +171,6 @@ public class ResidentMonitorActivity extends AppCompatActivity {
                         frameCount = 0;
                         fpsTimer = currentTime;
                     }
-
-                    // Latency calculation
-                    if (timestamp != null && tvLatency != null) {
-                        long latency = Math.abs(currentTime - timestamp);
-                        tvLatency.setText("Latency: " + latency + "ms");
-                    }
                 }
             }
 
@@ -162,68 +178,17 @@ public class ResidentMonitorActivity extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError error) {}
         });
 
-        // 3. Listen for Latest Captured Images from Persistent History (/echobox/history)
+        // 3. Listen for Persistent History (/echobox/history)
         historyListener = echoboxRef.child("history").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if (!snapshot.exists()) return;
-
-                List<PhotoSlot> slots = new ArrayList<>();
-                for (DataSnapshot child : snapshot.getChildren()) {
-                    String img = child.child("image").getValue(String.class);
-                    Long seqVal = child.child("seq").getValue(Long.class);
-                    Long takenAtVal = child.child("taken_at").getValue(Long.class);
-                    Long tsVal = child.child("timestamp").getValue(Long.class);
-
-                    if (img != null && !img.isEmpty()) {
-                        long seq = (seqVal != null) ? seqVal : 0;
-                        long takenAt = (takenAtVal != null) ? takenAtVal : 0;
-                        long ts = (tsVal != null) ? tsVal : 0;
-                        slots.add(new PhotoSlot(img, seq, takenAt, ts));
+                if (snapshot.exists()) {
+                    for (DataSnapshot child : snapshot.getChildren()) {
+                        parseAndStorePhotoSlot(child);
                     }
                 }
-
-                // Sort descending by seq and takenAt (highest seq = newest photo)
-                slots.sort((a, b) -> {
-                    if (b.seq != a.seq) {
-                        return Long.compare(b.seq, a.seq);
-                    }
-                    return Long.compare(b.takenAt, a.takenAt);
-                });
-
-                ImageView[] snapshotViews = new ImageView[]{ivSnapshot1, ivSnapshot2, ivSnapshot3};
-
-                for (int i = 0; i < snapshotViews.length; i++) {
-                    if (i < slots.size()) {
-                        PhotoSlot photo = slots.get(i);
-                        Bitmap bmp = decodeBase64Bitmap(photo.image);
-                        if (bmp != null && snapshotViews[i] != null) {
-                            snapshotViews[i].setImageTintList(null);
-                            snapshotViews[i].setImageBitmap(bmp);
-
-                            final Bitmap finalBmp = bmp;
-                            final PhotoSlot finalPhoto = photo;
-                            snapshotViews[i].setOnClickListener(v -> {
-                                if (ivLiveFeed != null) {
-                                    ivLiveFeed.setImageTintList(null);
-                                    ivLiveFeed.setImageBitmap(finalBmp);
-                                    updateRecOverlayTime(finalPhoto.takenAt);
-                                }
-                            });
-                        }
-                    }
-                }
-
-                // If live stream hasn't produced frames yet, display the newest snapshot in main view
-                if (!isStreamingLive && !slots.isEmpty() && ivLiveFeed != null) {
-                    PhotoSlot newest = slots.get(0);
-                    Bitmap bmp = decodeBase64Bitmap(newest.image);
-                    if (bmp != null) {
-                        ivLiveFeed.setImageTintList(null);
-                        ivLiveFeed.setImageBitmap(bmp);
-                        updateRecOverlayTime(newest.takenAt);
-                    }
-                }
+                loadPhotosFallback();
+                updateSnapshotsUI();
             }
 
             @Override
@@ -237,45 +202,12 @@ public class ResidentMonitorActivity extends AppCompatActivity {
                     .addOnFailureListener(e -> Toast.makeText(this, "Failed to capture snapshot: " + e.getMessage(), Toast.LENGTH_SHORT).show());
         });
 
-        // Toggle Recording Button
-        btnRecord.setOnClickListener(v -> {
-            isRecording = !isRecording;
-            updateRecordUI();
-
-            echoboxRef.child("command").child("record").setValue(String.valueOf(isRecording))
-                    .addOnSuccessListener(aVoid -> {
-                        String msg = isRecording ? "Recording started" : "Recording stopped";
-                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
-                    })
-                    .addOnFailureListener(e -> {
-                        isRecording = !isRecording;
-                        updateRecordUI();
-                        Toast.makeText(this, "Failed to change recording state: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                    });
-        });
-
-        // Toggle Flash Button
-        btnFlash.setOnClickListener(v -> {
-            isFlashOn = !isFlashOn;
-            updateFlashUI();
-
-            echoboxRef.child("command").child("flash").setValue(String.valueOf(isFlashOn))
-                    .addOnSuccessListener(aVoid -> {
-                        String msg = isFlashOn ? "Flash turned ON" : "Flash turned OFF";
-                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
-                    })
-                    .addOnFailureListener(e -> {
-                        isFlashOn = !isFlashOn;
-                        updateFlashUI();
-                        Toast.makeText(this, "Failed to change flash state: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                    });
-        });
-
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             if (echoboxRef != null) {
                 if (statusListener != null) echoboxRef.child("status").removeEventListener(statusListener);
                 if (liveFrameListener != null) echoboxRef.child("live_frame").removeEventListener(liveFrameListener);
                 if (historyListener != null) echoboxRef.child("history").removeEventListener(historyListener);
+                if (photosListener != null) echoboxRef.child("photos").removeEventListener(photosListener);
                 echoboxRef.child("command").child("live").setValue("false");
             }
             pingHandler.removeCallbacks(pingRunnable);
@@ -309,22 +241,152 @@ public class ResidentMonitorActivity extends AppCompatActivity {
         });
     }
 
-    private Bitmap decodeBase64Bitmap(String rawBase64) {
-        try {
-            String cleanBase64 = rawBase64;
-            if (rawBase64.contains(",")) {
-                cleanBase64 = rawBase64.substring(rawBase64.indexOf(",") + 1);
+    private void loadPhotosFallback() {
+        if (photosListener != null) return;
+        photosListener = echoboxRef.child("photos").addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    for (DataSnapshot child : snapshot.getChildren()) {
+                        parseAndStorePhotoSlot(child);
+                    }
+                }
+                updateSnapshotsUI();
             }
-            byte[] decodedString = Base64.decode(cleanBase64, Base64.DEFAULT);
-            return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
-        } catch (Exception ignored) {
-            return null;
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {}
+        });
+    }
+
+    private void parseAndStorePhotoSlot(DataSnapshot child) {
+        String img = extractBase64Image(child);
+        Long seqVal = child.child("seq").getValue(Long.class);
+        Long takenAtVal = child.child("taken_at").getValue(Long.class);
+        Long tsVal = child.child("timestamp").getValue(Long.class);
+
+        if (img != null && !img.isEmpty()) {
+            long seq = (seqVal != null) ? seqVal : 0;
+            long takenAt = (takenAtVal != null && takenAtVal > 0) ? takenAtVal :
+                    ((tsVal != null && tsVal > 0) ? tsVal : System.currentTimeMillis());
+            long ts = (tsVal != null && tsVal > 0) ? tsVal : System.currentTimeMillis();
+
+            String key = child.getKey() != null ? child.getKey() : String.valueOf(takenAt);
+            slotsMap.put(key, new PhotoSlot(key, img, seq, takenAt, ts));
         }
+    }
+
+    private String extractBase64Image(DataSnapshot child) {
+        if (child == null || !child.exists()) return null;
+
+        if (child.getValue() instanceof String) {
+            String directStr = child.getValue(String.class);
+            if (directStr != null && directStr.length() > 50) {
+                return directStr;
+            }
+        }
+
+        String[] keys = new String[]{"image", "photo", "img", "data", "base64", "pic", "snapshot"};
+        for (String key : keys) {
+            if (child.hasChild(key)) {
+                String val = child.child(key).getValue(String.class);
+                if (val != null && val.length() > 50) {
+                    return val;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private void updateSnapshotsUI() {
+        List<PhotoSlot> slots = new ArrayList<>(slotsMap.values());
+
+        // Sort strictly newest timestamp first
+        slots.sort((a, b) -> {
+            long timeA = toMillis(a.takenAt);
+            long timeB = toMillis(b.takenAt);
+            if (timeA != timeB) {
+                return Long.compare(timeB, timeA); // Highest/newest timestamp first
+            }
+            if (b.seq != a.seq) {
+                return Long.compare(b.seq, a.seq);
+            }
+            if (a.key != null && b.key != null) {
+                return b.key.compareTo(a.key);
+            }
+            return 0;
+        });
+
+        ImageView[] snapshotViews = new ImageView[]{ivSnapshot1, ivSnapshot2, ivSnapshot3};
+
+        for (int i = 0; i < snapshotViews.length; i++) {
+            if (i < slots.size()) {
+                PhotoSlot photo = slots.get(i);
+                Bitmap bmp = decodeBase64Bitmap(photo.image);
+                if (bmp != null && snapshotViews[i] != null) {
+                    snapshotViews[i].setImageTintList(null);
+                    snapshotViews[i].setImageBitmap(bmp);
+
+                    final Bitmap finalBmp = bmp;
+                    final PhotoSlot finalPhoto = photo;
+                    snapshotViews[i].setOnClickListener(v -> {
+                        if (ivLiveFeed != null) {
+                            ivLiveFeed.setImageTintList(null);
+                            ivLiveFeed.setImageBitmap(finalBmp);
+                            updateRecOverlayTime(finalPhoto.takenAt);
+                        }
+                    });
+                }
+            }
+        }
+
+        // If live stream hasn't produced frames yet, display the newest snapshot in main view
+        if (!isStreamingLive && !slots.isEmpty() && ivLiveFeed != null) {
+            PhotoSlot newest = slots.get(0);
+            Bitmap bmp = decodeBase64Bitmap(newest.image);
+            if (bmp != null) {
+                ivLiveFeed.setImageTintList(null);
+                ivLiveFeed.setImageBitmap(bmp);
+                updateRecOverlayTime(newest.takenAt);
+            }
+        }
+    }
+
+    private Bitmap decodeBase64Bitmap(String rawBase64) {
+        if (rawBase64 == null || rawBase64.trim().isEmpty()) return null;
+        try {
+            String cleanBase64 = rawBase64.trim();
+            if (cleanBase64.contains(",")) {
+                cleanBase64 = cleanBase64.substring(cleanBase64.indexOf(",") + 1);
+            }
+            cleanBase64 = cleanBase64.replaceAll("\\s+", "");
+
+            int pad = cleanBase64.length() % 4;
+            if (pad > 0) {
+                cleanBase64 += "====".substring(pad);
+            }
+
+            byte[] decodedString;
+            try {
+                decodedString = Base64.decode(cleanBase64, Base64.DEFAULT);
+            } catch (Exception e1) {
+                try {
+                    decodedString = Base64.decode(cleanBase64, Base64.NO_WRAP);
+                } catch (Exception e2) {
+                    decodedString = Base64.decode(cleanBase64, Base64.URL_SAFE);
+                }
+            }
+            if (decodedString != null && decodedString.length > 0) {
+                return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+            }
+        } catch (Exception ignored) {}
+        return null;
     }
 
     private void updateRecOverlayTime(long takenAtSec) {
         if (tvRecOverlay == null) return;
-        long millis = (takenAtSec > 0) ? (takenAtSec * 1000L) : System.currentTimeMillis();
+        long millis = toMillis(takenAtSec);
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
         tvRecOverlay.setText("REC ● " + sdf.format(new Date(millis)));
     }
@@ -349,30 +411,6 @@ public class ResidentMonitorActivity extends AppCompatActivity {
         pingHandler.removeCallbacks(pingRunnable);
     }
 
-    private void updateRecordUI() {
-        if (isRecording) {
-            btnRecord.setText("Stop Recording");
-            btnRecord.setTextColor(Color.parseColor("#DC2626"));
-            btnRecord.setStrokeColor(android.content.res.ColorStateList.valueOf(Color.parseColor("#DC2626")));
-        } else {
-            btnRecord.setText("Start Recording");
-            btnRecord.setTextColor(Color.parseColor("#64748B"));
-            btnRecord.setStrokeColor(android.content.res.ColorStateList.valueOf(Color.parseColor("#E2E8F0")));
-        }
-    }
-
-    private void updateFlashUI() {
-        if (isFlashOn) {
-            btnFlash.setText("Turn Flash Off");
-            btnFlash.setTextColor(Color.parseColor("#EAB308"));
-            btnFlash.setStrokeColor(android.content.res.ColorStateList.valueOf(Color.parseColor("#EAB308")));
-        } else {
-            btnFlash.setText("Toggle Flash");
-            btnFlash.setTextColor(Color.parseColor("#64748B"));
-            btnFlash.setStrokeColor(android.content.res.ColorStateList.valueOf(Color.parseColor("#E2E8F0")));
-        }
-    }
-
     @Override
     protected void onDestroy() {
         super.onDestroy();
@@ -380,6 +418,7 @@ public class ResidentMonitorActivity extends AppCompatActivity {
             if (statusListener != null) echoboxRef.child("status").removeEventListener(statusListener);
             if (liveFrameListener != null) echoboxRef.child("live_frame").removeEventListener(liveFrameListener);
             if (historyListener != null) echoboxRef.child("history").removeEventListener(historyListener);
+            if (photosListener != null) echoboxRef.child("photos").removeEventListener(photosListener);
             echoboxRef.child("command").child("live").setValue("false");
         }
         pingHandler.removeCallbacks(pingRunnable);

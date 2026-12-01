@@ -1,5 +1,6 @@
 package com.example.echobox;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -19,6 +20,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ResidentManagementActivity extends AppCompatActivity {
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase));
+    }
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;

@@ -1,6 +1,7 @@
 package com.example.echobox;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -8,10 +9,13 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.Base64;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.AdapterView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -26,11 +30,19 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class ResidentHistoryActivity extends AppCompatActivity {
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase));
+    }
 
     private static final String DATABASE_URL = "https://echo-box-5e5f7-default-rtdb.asia-southeast1.firebasedatabase.app/";
     private DatabaseReference echoboxRef;
@@ -40,6 +52,9 @@ public class ResidentHistoryActivity extends AppCompatActivity {
     private TextView tvTotalDeliveries;
     private TextView tvImagesCaptured;
     private LinearLayout historyListContainer;
+
+    private final Map<String, HistoryItem> historyMap = new HashMap<>();
+    private int currentFilterIndex = 0;
 
     private static class HistoryItem {
         String key;
@@ -57,6 +72,14 @@ public class ResidentHistoryActivity extends AppCompatActivity {
         }
     }
 
+    private static long toMillis(long timestamp) {
+        if (timestamp <= 0) return System.currentTimeMillis();
+        if (timestamp < 10000000000L) {
+            return timestamp * 1000L;
+        }
+        return timestamp;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -65,36 +88,34 @@ public class ResidentHistoryActivity extends AppCompatActivity {
         tvTotalDeliveries = findViewById(R.id.tvTotalDeliveries);
         tvImagesCaptured = findViewById(R.id.tvImagesCaptured);
         historyListContainer = findViewById(R.id.historyListContainer);
+        Spinner spinnerDateFilter = findViewById(R.id.spinnerDateFilter);
 
         echoboxRef = FirebaseDatabase.getInstance(DATABASE_URL).getReference("echobox");
 
-        // Listen directly for all history photos under /echobox/history
+        if (spinnerDateFilter != null) {
+            spinnerDateFilter.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    currentFilterIndex = position;
+                    applyFilterAndDisplay();
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {}
+            });
+        }
+
+        // 1. Listen for /echobox/history
         historyListener = echoboxRef.child("history").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                List<HistoryItem> items = new ArrayList<>();
                 if (snapshot.exists()) {
                     for (DataSnapshot child : snapshot.getChildren()) {
-                        String img = child.child("image").getValue(String.class);
-                        Long takenAtVal = child.child("taken_at").getValue(Long.class);
-                        Long seqVal = child.child("seq").getValue(Long.class);
-                        String eventStr = child.child("event").getValue(String.class);
-
-                        if (img != null && !img.isEmpty()) {
-                            long takenAt = (takenAtVal != null) ? takenAtVal : 0;
-                            long seq = (seqVal != null) ? seqVal : 0;
-                            String event = (eventStr != null) ? eventStr : "Parcel Delivery Detected";
-                            items.add(new HistoryItem(child.getKey(), img, takenAt, seq, event));
-                        }
+                        parseAndStoreItem(child, "Parcel Delivery Detected");
                     }
                 }
-
-                // Fallback to live photo slots if /echobox/history is empty
-                if (items.isEmpty()) {
-                    loadPhotosFallback();
-                } else {
-                    displayHistory(items);
-                }
+                loadPhotosFallback();
+                applyFilterAndDisplay();
             }
 
             @Override
@@ -146,26 +167,102 @@ public class ResidentHistoryActivity extends AppCompatActivity {
         photosListener = echoboxRef.child("photos").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                List<HistoryItem> items = new ArrayList<>();
                 if (snapshot.exists()) {
                     for (DataSnapshot child : snapshot.getChildren()) {
-                        String img = child.child("image").getValue(String.class);
-                        Long takenAtVal = child.child("taken_at").getValue(Long.class);
-                        Long seqVal = child.child("seq").getValue(Long.class);
-
-                        if (img != null && !img.isEmpty()) {
-                            long takenAt = (takenAtVal != null) ? takenAtVal : 0;
-                            long seq = (seqVal != null) ? seqVal : 0;
-                            items.add(new HistoryItem(child.getKey(), img, takenAt, seq, "Camera Snapshot"));
-                        }
+                        parseAndStoreItem(child, "Camera Snapshot");
                     }
                 }
-                displayHistory(items);
+                applyFilterAndDisplay();
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {}
         });
+    }
+
+    private void parseAndStoreItem(DataSnapshot child, String defaultEvent) {
+        String img = extractBase64Image(child);
+        Long takenAtVal = child.child("taken_at").getValue(Long.class);
+        Long seqVal = child.child("seq").getValue(Long.class);
+        Long tsVal = child.child("timestamp").getValue(Long.class);
+        String eventStr = child.child("event").getValue(String.class);
+
+        if (img != null && !img.isEmpty()) {
+            long rawTs = (takenAtVal != null && takenAtVal > 0) ? takenAtVal :
+                    ((tsVal != null && tsVal > 0) ? tsVal : System.currentTimeMillis());
+            long seq = (seqVal != null) ? seqVal : 0;
+            String event = (eventStr != null) ? eventStr : defaultEvent;
+
+            String itemKey = child.getKey() != null ? child.getKey() : String.valueOf(rawTs);
+            historyMap.put(itemKey, new HistoryItem(itemKey, img, rawTs, seq, event));
+        }
+    }
+
+    private String extractBase64Image(DataSnapshot child) {
+        if (child == null || !child.exists()) return null;
+
+        if (child.getValue() instanceof String) {
+            String directStr = child.getValue(String.class);
+            if (directStr != null && directStr.length() > 50) {
+                return directStr;
+            }
+        }
+
+        String[] keys = new String[]{"image", "photo", "img", "data", "base64", "pic", "snapshot"};
+        for (String key : keys) {
+            if (child.hasChild(key)) {
+                String val = child.child(key).getValue(String.class);
+                if (val != null && val.length() > 50) {
+                    return val;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private void applyFilterAndDisplay() {
+        List<HistoryItem> rawItems = new ArrayList<>(historyMap.values());
+        List<HistoryItem> filtered = new ArrayList<>();
+        long now = System.currentTimeMillis();
+
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        long startOfToday = cal.getTimeInMillis();
+
+        cal.add(Calendar.DAY_OF_YEAR, -1);
+        long startOfYesterday = cal.getTimeInMillis();
+
+        long startOfWeek = now - (7L * 24L * 60L * 60L * 1000L);
+        long startOfMonth = now - (30L * 24L * 60L * 60L * 1000L);
+
+        for (HistoryItem item : rawItems) {
+            long itemMillis = toMillis(item.takenAt);
+
+            switch (currentFilterIndex) {
+                case 1: // Today
+                    if (itemMillis >= startOfToday) filtered.add(item);
+                    break;
+                case 2: // Yesterday
+                    if (itemMillis >= startOfYesterday && itemMillis < startOfToday) filtered.add(item);
+                    break;
+                case 3: // This Week
+                    if (itemMillis >= startOfWeek) filtered.add(item);
+                    break;
+                case 4: // This Month
+                    if (itemMillis >= startOfMonth) filtered.add(item);
+                    break;
+                case 0: // All Dates
+                default:
+                    filtered.add(item);
+                    break;
+            }
+        }
+
+        displayHistory(filtered);
     }
 
     private void displayHistory(List<HistoryItem> items) {
@@ -186,12 +283,20 @@ public class ResidentHistoryActivity extends AppCompatActivity {
             return;
         }
 
-        // Sort newest first
+        // Sort strictly newest timestamp first
         items.sort((a, b) -> {
+            long timeA = toMillis(a.takenAt);
+            long timeB = toMillis(b.takenAt);
+            if (timeA != timeB) {
+                return Long.compare(timeB, timeA); // Highest/newest timestamp first
+            }
             if (b.seq != a.seq) {
                 return Long.compare(b.seq, a.seq);
             }
-            return Long.compare(b.takenAt, a.takenAt);
+            if (a.key != null && b.key != null) {
+                return b.key.compareTo(a.key);
+            }
+            return 0;
         });
 
         SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy, HH:mm:ss", Locale.getDefault());
@@ -210,7 +315,6 @@ public class ResidentHistoryActivity extends AppCompatActivity {
             card.setLayoutParams(cardParams);
             card.setRadius(dpToPx(12));
             card.setCardElevation(dpToPx(2));
-            card.setCardBackgroundColor(Color.WHITE);
 
             LinearLayout horizontalLayout = new LinearLayout(this);
             horizontalLayout.setOrientation(LinearLayout.HORIZONTAL);
@@ -243,15 +347,15 @@ public class ResidentHistoryActivity extends AppCompatActivity {
 
             TextView tvTitle = new TextView(this);
             tvTitle.setText(item.event);
-            tvTitle.setTextColor(Color.parseColor("#1E293B"));
+            tvTitle.setTextColor(getResources().getColor(R.color.text_primary, getTheme()));
             tvTitle.setTextSize(14);
             tvTitle.setTypeface(null, android.graphics.Typeface.BOLD);
 
             TextView tvTime = new TextView(this);
-            long millis = (item.takenAt > 0) ? (item.takenAt * 1000L) : System.currentTimeMillis();
+            long millis = toMillis(item.takenAt);
             String formattedTime = sdf.format(new Date(millis));
             tvTime.setText(formattedTime);
-            tvTime.setTextColor(Color.parseColor("#64748B"));
+            tvTime.setTextColor(getResources().getColor(R.color.text_secondary, getTheme()));
             tvTime.setTextSize(12);
             tvTime.setPadding(0, dpToPx(4), 0, 0);
 
@@ -288,8 +392,8 @@ public class ResidentHistoryActivity extends AppCompatActivity {
         ivEmpty.setAlpha(0.3f);
 
         TextView tv1 = new TextView(this);
-        tv1.setText("No delivery history yet");
-        tv1.setTextColor(Color.parseColor("#64748B"));
+        tv1.setText(getString(R.string.no_history));
+        tv1.setTextColor(getResources().getColor(R.color.text_secondary, getTheme()));
         tv1.setTextSize(14);
         LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
@@ -298,8 +402,8 @@ public class ResidentHistoryActivity extends AppCompatActivity {
         tv1.setLayoutParams(p1);
 
         TextView tv2 = new TextView(this);
-        tv2.setText("Your captured photos will appear here after a delivery.");
-        tv2.setTextColor(Color.parseColor("#94A3B8"));
+        tv2.setText(getString(R.string.records_appear_here));
+        tv2.setTextColor(getResources().getColor(R.color.text_secondary, getTheme()));
         tv2.setTextSize(11);
         LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
@@ -319,11 +423,11 @@ public class ResidentHistoryActivity extends AppCompatActivity {
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(dpToPx(16), dpToPx(16), dpToPx(16), dpToPx(16));
-        layout.setBackgroundColor(Color.WHITE);
+        layout.setBackgroundColor(getResources().getColor(R.color.card_bg, getTheme()));
 
         TextView tvDialogTitle = new TextView(this);
         tvDialogTitle.setText(title + "\n" + timestamp);
-        tvDialogTitle.setTextColor(Color.parseColor("#1E293B"));
+        tvDialogTitle.setTextColor(getResources().getColor(R.color.text_primary, getTheme()));
         tvDialogTitle.setTextSize(14);
         tvDialogTitle.setTypeface(null, android.graphics.Typeface.BOLD);
         tvDialogTitle.setPadding(0, 0, 0, dpToPx(12));
@@ -346,16 +450,34 @@ public class ResidentHistoryActivity extends AppCompatActivity {
     }
 
     private Bitmap decodeBase64Bitmap(String rawBase64) {
+        if (rawBase64 == null || rawBase64.trim().isEmpty()) return null;
         try {
-            String cleanBase64 = rawBase64;
-            if (rawBase64.contains(",")) {
-                cleanBase64 = rawBase64.substring(rawBase64.indexOf(",") + 1);
+            String cleanBase64 = rawBase64.trim();
+            if (cleanBase64.contains(",")) {
+                cleanBase64 = cleanBase64.substring(cleanBase64.indexOf(",") + 1);
             }
-            byte[] decodedString = Base64.decode(cleanBase64, Base64.DEFAULT);
-            return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
-        } catch (Exception ignored) {
-            return null;
-        }
+            cleanBase64 = cleanBase64.replaceAll("\\s+", "");
+
+            int pad = cleanBase64.length() % 4;
+            if (pad > 0) {
+                cleanBase64 += "====".substring(pad);
+            }
+
+            byte[] decodedString;
+            try {
+                decodedString = Base64.decode(cleanBase64, Base64.DEFAULT);
+            } catch (Exception e1) {
+                try {
+                    decodedString = Base64.decode(cleanBase64, Base64.NO_WRAP);
+                } catch (Exception e2) {
+                    decodedString = Base64.decode(cleanBase64, Base64.URL_SAFE);
+                }
+            }
+            if (decodedString != null && decodedString.length > 0) {
+                return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+            }
+        } catch (Exception ignored) {}
+        return null;
     }
 
     private int dpToPx(int dp) {

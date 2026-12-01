@@ -1,51 +1,68 @@
 package com.example.echobox;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
-import android.widget.TextView;
+import android.widget.RadioGroup;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.android.material.slider.Slider;
+import androidx.appcompat.app.AppCompatDelegate;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class ResidentSettingsActivity extends AppCompatActivity {
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_resident_settings);
 
-        TextView tvLockDelay = findViewById(R.id.tvLockDelayLabel);
-        Slider sliderLockDelay = findViewById(R.id.sliderLockDelay);
-        TextView tvSensitivity = findViewById(R.id.tvSensitivityLabel);
-        Slider sliderSensitivity = findViewById(R.id.sliderSensitivity);
+        // 1. Dark Mode Switch
+        SwitchMaterial switchDarkMode = findViewById(R.id.switchDarkMode);
+        int currentNightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        switchDarkMode.setChecked(currentNightMode == Configuration.UI_MODE_NIGHT_YES);
 
-        sliderLockDelay.addOnChangeListener((slider, value, fromUser) -> {
-            tvLockDelay.setText((int) value + "s");
+        switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+                Toast.makeText(this, "Dark mode enabled", Toast.LENGTH_SHORT).show();
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+                Toast.makeText(this, "Light mode enabled", Toast.LENGTH_SHORT).show();
+            }
         });
 
-        sliderSensitivity.addOnChangeListener((slider, value, fromUser) -> {
-            tvSensitivity.setText((int) value + "%");
+        // 2. Language Selection (English / Bahasa Melayu)
+        RadioGroup rgLanguage = findViewById(R.id.rgLanguage);
+        String currentLang = LocaleHelper.getSavedLanguage(this);
+
+        if ("ms".equalsIgnoreCase(currentLang)) {
+            rgLanguage.check(R.id.rbBM);
+        } else {
+            rgLanguage.check(R.id.rbEnglish);
+        }
+
+        rgLanguage.setOnCheckedChangeListener((group, checkedId) -> {
+            String selectedLang = (checkedId == R.id.rbBM) ? "ms" : "en";
+            if (!selectedLang.equalsIgnoreCase(LocaleHelper.getSavedLanguage(this))) {
+                LocaleHelper.setLocale(this, selectedLang);
+                recreate();
+            }
         });
 
+        // Logout
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();
             Intent intent = new Intent(this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
-        });
-
-        findViewById(R.id.btnSave).setOnClickListener(v -> {
-            Toast.makeText(this, "Settings saved successfully", Toast.LENGTH_SHORT).show();
-        });
-
-        findViewById(R.id.btnReset).setOnClickListener(v -> {
-            Toast.makeText(this, "Settings reset to defaults", Toast.LENGTH_SHORT).show();
-        });
-
-        findViewById(R.id.tvCheckUpdate).setOnClickListener(v -> {
-            Toast.makeText(this, "System is up to date", Toast.LENGTH_SHORT).show();
         });
 
         // Navigation

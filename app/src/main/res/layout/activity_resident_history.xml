@@ -4,9 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="#F8FAFC">
+    android:background="@color/bg_main">
 
-    <!-- Header (Same as Dashboard) -->
+    <!-- Header -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:text="ECHO BOX"
-            android:textColor="#1E293B"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@id/ivLogo"
@@ -55,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:text="---"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -64,7 +64,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
-            android:background="#F3E8FF"
+            android:background="@color/icon_bg_purple"
             android:paddingHorizontal="8dp"
             android:paddingVertical="4dp"
             android:text="Resident"
@@ -82,7 +82,8 @@
             android:src="@drawable/ic_logout"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_primary" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -101,8 +102,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Delivery History"
-                android:textColor="#1E293B"
+                android:text="@string/delivery_history"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -110,8 +111,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Complete record with ECHOBOX-CAM verification"
-                android:textColor="#64748B"
+                android:text="@string/delivery_history_sub"
+                android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
 
             <!-- Summary Row -->
@@ -126,6 +127,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
+                    app:cardBackgroundColor="@color/card_bg"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp">
 
@@ -138,8 +140,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Total Deliveries"
-                            android:textColor="#64748B"
+                            android:text="@string/total_deliveries"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
 
                         <TextView
@@ -148,7 +150,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="0"
-                            android:textColor="#1E293B"
+                            android:textColor="@color/text_primary"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -157,7 +159,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="---"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
@@ -167,6 +169,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
+                    app:cardBackgroundColor="@color/card_bg"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp">
 
@@ -179,8 +182,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Images Captured"
-                            android:textColor="#64748B"
+                            android:text="@string/images_captured"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
 
                         <TextView
@@ -189,7 +192,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="0"
-                            android:textColor="#1E293B"
+                            android:textColor="@color/text_primary"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -198,17 +201,18 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="---"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
             </LinearLayout>
 
-            <!-- Filters and Export -->
+            <!-- Date Filter Spinner -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/card_bg"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp">
 
@@ -218,43 +222,12 @@
                     android:orientation="vertical"
                     android:padding="12dp">
 
-                    <LinearLayout
+                    <Spinner
+                        android:id="@+id/spinnerDateFilter"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <Spinner
-                            android:id="@+id/spinnerDateFilter"
-                            android:layout_width="0dp"
-                            android:layout_height="40dp"
-                            android:layout_marginEnd="8dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_spinner"
-                            android:entries="@array/date_filters" />
-
-                        <Spinner
-                            android:id="@+id/spinnerCourierFilter"
-                            android:layout_width="0dp"
-                            android:layout_height="40dp"
-                            android:layout_marginStart="8dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_spinner"
-                            android:entries="@array/courier_filters" />
-                    </LinearLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnExport"
-                        android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginTop="8dp"
-                        android:backgroundTint="#8B5CF6"
-                        android:text="Export CSV"
-                        android:textAllCaps="false"
-                        android:textSize="13sp"
-                        app:cornerRadius="8dp"
-                        app:icon="@drawable/ic_download"
-                        app:iconGravity="textStart"
-                        app:iconSize="18dp" />
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_spinner"
+                        android:entries="@array/date_filters" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -272,22 +245,23 @@
                     android:layout_height="48dp"
                     android:layout_marginTop="24dp"
                     android:alpha="0.3"
-                    android:src="@drawable/ic_history" />
+                    android:src="@drawable/ic_history"
+                    app:tint="@color/text_secondary" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="No delivery history yet"
-                    android:textColor="#64748B"
+                    android:text="@string/no_history"
+                    android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Your records will appear here after a delivery."
-                    android:textColor="#94A3B8"
+                    android:text="@string/records_appear_here"
+                    android:textColor="@color/text_secondary"
                     android:textSize="11sp" />
 
             </LinearLayout>
@@ -299,7 +273,7 @@
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="64dp"
-        android:background="#FFFFFF"
+        android:background="@color/bottom_nav_bg"
         android:elevation="8dp"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -315,12 +289,12 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_home"
-                app:tint="#64748B" />
+                app:tint="@color/text_secondary" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Home"
-                android:textColor="#64748B"
+                android:text="@string/nav_home"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -339,7 +313,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="History"
+                android:text="@string/nav_history"
                 android:textColor="#8B5CF6"
                 android:textSize="10sp" />
         </LinearLayout>
@@ -355,12 +329,12 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_monitor"
-                app:tint="#64748B" />
+                app:tint="@color/text_secondary" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Monitor"
-                android:textColor="#64748B"
+                android:text="@string/nav_monitor"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -375,12 +349,12 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_settings"
-                app:tint="#64748B" />
+                app:tint="@color/text_secondary" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Settings"
-                android:textColor="#64748B"
+                android:text="@string/nav_settings"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
         </LinearLayout>
     </LinearLayout>

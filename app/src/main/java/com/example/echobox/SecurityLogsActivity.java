@@ -1,6 +1,7 @@
 package com.example.echobox;
 
 import android.app.DatePickerDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
@@ -12,6 +13,11 @@ import com.google.firebase.auth.FirebaseAuth;
 import java.util.Calendar;
 
 public class SecurityLogsActivity extends AppCompatActivity {
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase));
+    }
 
     private TextView tvSelectedDate;
 

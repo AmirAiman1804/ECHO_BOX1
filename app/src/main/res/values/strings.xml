@@ -1,67 +1,80 @@
 <resources>
     <string name="app_name">ECHO BOX</string>
+    <string name="app_subtitle">IoT-Based Smart Parcel Box Monitoring System</string>
 
     <!-- Navigation -->
-    <string name="overview">Overview</string>
-    <string name="residents">Residents</string>
-    <string name="security">Security</string>
-    <string name="settings">Settings</string>
-    <string name="admin">Admin</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_monitor">Monitor</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_residents">Residents</string>
+    <string name="nav_security">Security</string>
+    <string name="nav_settings">Settings</string>
 
-    <!-- Dashboard/Header -->
-    <string name="units_count">12 Units Active</string>
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_sub">Customize your app preferences</string>
 
-    <!-- Settings General -->
-    <string name="settings_description">Configure your ECHO BOX system preferences</string>
-    <string name="notification_preferences">Notification Preferences</string>
-    <string name="notification_description">Manage how you receive delivery alerts</string>
-    <string name="push_notifications">Push Notifications</string>
-    <string name="push_notification_description">Receive instant alerts via Firebase</string>
-    <string name="email_notifications">Email Notifications</string>
-    <string name="email_notification_description">Get delivery summaries via email</string>
-    <string name="sms_alerts">SMS Alerts</string>
-    <string name="sms_alert_description">Critical alerts via text message</string>
+    <string name="dark_mode_title">Dark Mode</string>
+    <string name="dark_mode_sub">Switch to dark theme appearance</string>
 
-    <!-- Settings Security -->
-    <string name="security_access_control">Security &amp; Access Control</string>
-    <string name="security_description">Manage mailbox lock and security features</string>
-    <string name="auto_lock_retrieval">Auto-Lock After Retrieval</string>
-    <string name="auto_lock_description">Automatically lock after mail is retrieved</string>
-    <string name="auto_lock_delay">Auto-Lock Delay (seconds)</string>
-    <string name="delay_10s">10s</string>
-    <string name="delay_30s">30s</string>
-    <string name="delay_120s">120s</string>
-    <string name="unauthorized_access_alerts">Unauthorized Access Alerts</string>
-    <string name="unauthorized_description">Alert when door is opened without authorization</string>
+    <string name="language_title">Language / Bahasa</string>
+    <string name="language_sub">Select preferred language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_bm">Bahasa Melayu (BM)</string>
 
-    <!-- Settings Camera -->
-    <string name="echbox_cam_config">ECHOBOX-CAM Configuration</string>
-    <string name="cam_config_description">Adjust camera and image capture settings</string>
-    <string name="night_mode">Night Mode</string>
-    <string name="night_mode_description">Enable IR/low-light capture</string>
-    <string name="image_quality">Image Quality</string>
-    <string name="motion_sensitivity">Motion Detection Sensitivity</string>
-    <string name="low">Low</string>
-    <string name="seventy_percent">70%</string>
-    <string name="high">High</string>
-    <string name="storage_retention">Storage Retention (days)</string>
+    <string name="about_us_title">About Us</string>
+    <string name="about_us_sub">ECHO BOX System Info</string>
+    <string name="about_us_desc">ECHO BOX is a smart mailbox security solution. It integrates IoT sensors, real-time lock status monitoring, live ESP32-CAM video streaming, and automated parcel alerts to ensure safe and convenient package deliveries for residential homes.</string>
+    <string name="app_version_label">App Version</string>
 
-    <!-- Device Information -->
-    <string name="device_information">Device Information</string>
-    <string name="device_details">ECHOBOX system details</string>
-    <string name="device_id_label">Device ID</string>
-    <string name="device_id_value">ECHO-A204-7F3E</string>
-    <string name="firmware_version_label">Firmware Version</string>
-    <string name="firmware_version_value">v2.4.1</string>
-    <string name="wifi_mac_label">WiFi MAC Address</string>
-    <string name="wifi_mac_value">A4:CF:12:7F:3E:82</string>
-    <string name="last_updated_label">Last Updated</string>
-    <string name="last_updated_value">2026-03-15</string>
-    <string name="check_updates">Check for Firmware Updates</string>
+    <!-- Statuses & Dynamic Strings -->
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_locked">Locked</string>
+    <string name="status_unlocked">Unlocked</string>
+    <string name="btn_unlock_mailbox">Unlock Mailbox</string>
+    <string name="btn_lock_mailbox">Lock Mailbox</string>
+    <string name="alert_mode_on">Alert Mode: ON</string>
+    <string name="alert_mode_off">Alert Mode: OFF</string>
+    <string name="parcel_detected">Detected</string>
+    <string name="no_parcel_detected">No Parcel Detected</string>
+    <string name="cam_online">● CAM Online</string>
+    <string name="cam_not_detected">● CAM Not Detected</string>
+    <string name="start_recording">Start Recording</string>
+    <string name="stop_recording">Stop Recording</string>
+    <string name="turn_flash_off">Turn Flash Off</string>
+    <string name="toggle_flash">Toggle Flash</string>
 
-    <!-- Actions -->
-    <string name="reset_defaults">Reset to Defaults</string>
-    <string name="save_settings">Save Settings</string>
+    <!-- Dashboard Strings -->
+    <string name="mailbox_status">Mailbox Status</string>
+    <string name="door_status">Door Status</string>
+    <string name="todays_deliveries">Today\'s Deliveries</string>
+    <string name="security_alerts">Security Alerts</string>
+    <string name="remote_control">Remote Control</string>
+    <string name="ultrasonic_sensor">Ultrasonic Sensor</string>
+    <string name="parcel_detection">Parcel Detection</string>
+    <string name="echobox_status">ECHOBOX Status</string>
+    <string name="wifi_signal">WiFi Signal</string>
+    <string name="uptime">Uptime</string>
+
+    <!-- Monitor Strings -->
+    <string name="live_monitor">Live Monitor</string>
+    <string name="live_monitor_sub">Real-time camera feed from ECHOBOX-CAM module</string>
+    <string name="recent_snapshots">Recent Snapshots</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="capture_snapshot">Capture Snapshot</string>
+
+    <!-- History Strings -->
+    <string name="delivery_history">Delivery History</string>
+    <string name="delivery_history_sub">Complete record with ECHOBOX-CAM verification</string>
+    <string name="total_deliveries">Total Deliveries</string>
+    <string name="images_captured">Images Captured</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="no_history">No delivery history yet</string>
+    <string name="records_appear_here">Your records will appear here after a delivery.</string>
 
     <!-- Arrays -->
     <string-array name="date_filters">

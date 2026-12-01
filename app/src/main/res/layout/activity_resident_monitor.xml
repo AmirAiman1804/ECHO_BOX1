@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="#F8FAFC">
+    android:background="@color/bg_main">
 
     <!-- Header -->
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:text="ECHO BOX"
-            android:textColor="#1E293B"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@id/ivLogo"
@@ -55,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:text="A-204"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -64,7 +64,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
-            android:background="#F3E8FF"
+            android:background="@color/icon_bg_purple"
             android:paddingHorizontal="8dp"
             android:paddingVertical="4dp"
             android:text="Resident"
@@ -82,7 +82,8 @@
             android:src="@drawable/ic_logout"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_primary" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -98,8 +99,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Live Monitor"
-            android:textColor="#1E293B"
+            android:text="@string/live_monitor"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -107,8 +108,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Real-time camera feed from ECHOBOX-CAM module"
-            android:textColor="#64748B"
+            android:text="@string/live_monitor_sub"
+            android:textColor="@color/text_secondary"
             android:textSize="11sp" />
 
         <!-- Live Feed Card -->
@@ -117,6 +118,7 @@
             android:layout_height="0dp"
             android:layout_marginTop="12dp"
             android:layout_weight="1.2"
+            app:cardBackgroundColor="@color/card_bg"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp">
 
@@ -134,8 +136,8 @@
                         android:id="@+id/tvCamStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="● CAM not detected"
-                        android:textColor="#64748B"
+                        android:text="@string/cam_not_detected"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -143,14 +145,15 @@
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         android:layout_alignParentEnd="true"
-                        android:src="@drawable/ic_refresh" />
+                        android:src="@drawable/ic_refresh"
+                        app:tint="@color/text_secondary" />
                 </RelativeLayout>
 
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:background="#E2E8F0">
+                    android:background="@color/divider_color">
 
                     <ImageView
                         android:id="@+id/ivLiveFeed"
@@ -158,7 +161,7 @@
                         android:layout_height="match_parent"
                         android:scaleType="centerCrop"
                         android:src="@drawable/ic_monitor"
-                        app:tint="#94A3B8" />
+                        app:tint="@color/text_secondary" />
 
                     <!-- Overlay UI -->
                     <LinearLayout
@@ -237,32 +240,10 @@
                         android:drawableStart="@drawable/ic_monitor"
                         android:drawablePadding="4dp"
                         android:text="FPS: 0"
+                        android:textColor="@color/text_secondary"
                         android:textSize="11sp"
-                        app:drawableTint="#64748B"
+                        app:drawableTint="@color/text_secondary"
                         android:drawableLeft="@drawable/ic_monitor" />
-                    <TextView
-                        android:id="@+id/tvLatency"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:drawableStart="@drawable/ic_history"
-                        android:drawablePadding="4dp"
-                        android:text="Latency: ---"
-                        android:textSize="11sp"
-                        app:drawableTint="#64748B"
-                        android:drawableLeft="@drawable/ic_history" />
-                    <TextView
-                        android:id="@+id/tvWifiSignal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:drawableStart="@drawable/ic_wifi_strong"
-                        android:drawablePadding="4dp"
-                        android:text="Disconnected"
-                        android:textColor="#64748B"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:drawableLeft="@drawable/ic_wifi_strong" />
                 </LinearLayout>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -272,6 +253,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/card_bg"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp">
 
@@ -284,8 +266,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Recent Snapshots"
-                    android:textColor="#1E293B"
+                    android:text="@string/recent_snapshots"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -300,27 +282,30 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:layout_marginEnd="4dp"
-                        android:background="#F1F5F9"
+                        android:background="@color/bg_main"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/ic_image" />
+                        android:src="@drawable/ic_image"
+                        app:tint="@color/text_secondary" />
                     <ImageView
                         android:id="@+id/ivSnapshot2"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:layout_marginHorizontal="4dp"
-                        android:background="#F1F5F9"
+                        android:background="@color/bg_main"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/ic_image" />
+                        android:src="@drawable/ic_image"
+                        app:tint="@color/text_secondary" />
                     <ImageView
                         android:id="@+id/ivSnapshot3"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:layout_marginStart="4dp"
-                        android:background="#F1F5F9"
+                        android:background="@color/bg_main"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/ic_image" />
+                        android:src="@drawable/ic_image"
+                        app:tint="@color/text_secondary" />
                 </LinearLayout>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -330,6 +315,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/card_bg"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp">
 
@@ -342,8 +328,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Quick Actions"
-                    android:textColor="#1E293B"
+                    android:text="@string/quick_actions"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -353,36 +339,10 @@
                     android:layout_height="44dp"
                     android:layout_marginTop="8dp"
                     android:backgroundTint="#8B5CF6"
-                    android:text="Capture Snapshot"
+                    android:text="@string/capture_snapshot"
                     android:textAllCaps="false"
                     android:textSize="12sp"
                     app:cornerRadius="8dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnRecord"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="4dp"
-                    android:text="Start Recording"
-                    android:textAllCaps="false"
-                    android:textColor="#64748B"
-                    android:textSize="12sp"
-                    app:cornerRadius="8dp"
-                    app:strokeColor="#E2E8F0" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnFlash"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="4dp"
-                    android:text="Toggle Flash"
-                    android:textAllCaps="false"
-                    android:textColor="#64748B"
-                    android:textSize="12sp"
-                    app:cornerRadius="8dp"
-                    app:strokeColor="#E2E8F0" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
@@ -393,7 +353,7 @@
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="64dp"
-        android:background="#FFFFFF"
+        android:background="@color/bottom_nav_bg"
         android:elevation="8dp"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -409,12 +369,12 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_home"
-                app:tint="#64748B" />
+                app:tint="@color/text_secondary" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Home"
-                android:textColor="#64748B"
+                android:text="@string/nav_home"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -429,12 +389,12 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_history"
-                app:tint="#64748B" />
+                app:tint="@color/text_secondary" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="History"
-                android:textColor="#64748B"
+                android:text="@string/nav_history"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -453,7 +413,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Monitor"
+                android:text="@string/nav_monitor"
                 android:textColor="#8B5CF6"
                 android:textSize="10sp" />
         </LinearLayout>
@@ -469,12 +429,12 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_settings"
-                app:tint="#64748B" />
+                app:tint="@color/text_secondary" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Settings"
-                android:textColor="#64748B"
+                android:text="@string/nav_settings"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
         </LinearLayout>
     </LinearLayout>
